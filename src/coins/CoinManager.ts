@@ -212,7 +212,7 @@ export class CoinManager {
 
     // 2. Dynamic physics layer
     const dynamicCoins = this.coinsData.slice(dynamicStartIndex);
-    const startBaseY = staticCount > 0 ? 1.6 : 0.6;
+    const startBaseY = staticCount > 0 ? 1.6 : 0.35;
 
     dynamicCoins.forEach((coin, idx) => {
       this.createDynamicCoin(coin, idx, startBaseY);
@@ -236,12 +236,16 @@ export class CoinManager {
       coinData: coin
     };
 
-    // Staggered initial spawn position inside jar neck
-    const spawnAngle = index * 2.399;
-    const spawnR = (index % 4) * 0.11;
+    // Staggered initial spawn position inside jar bottom/lower body
+    // Using natural distribution inside the jar (inner radius is 1.15)
+    const layer = Math.floor(index / 3);
+    const layerIdx = index % 3;
+    const spawnAngle = index * 2.4 + layerIdx * (Math.PI * 2 / 3);
+    const spawnR = 0.12 + (layerIdx * 0.18);
     const spawnX = Math.cos(spawnAngle) * spawnR;
     const spawnZ = Math.sin(spawnAngle) * spawnR;
-    const spawnY = baseSpawnY + index * 0.22 + 0.1;
+    // Spawn densely at the bottom so coins never spawn above the neck/lid
+    const spawnY = baseSpawnY + layer * 0.18 + layerIdx * 0.05;
 
     // Slight natural tilt
     const rotX = (Math.random() - 0.5) * 0.35;
