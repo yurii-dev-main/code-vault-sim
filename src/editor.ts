@@ -1,5 +1,5 @@
 import './editor.css';
-import { CoinData, DEFAULT_COINS } from './types/coin.ts';
+import { CoinData, DEFAULT_COINS, deduplicateCoins, isDuplicateCoin } from './types/coin.ts';
 
 class CoinsEditor {
   private coins: CoinData[] = [];
@@ -100,9 +100,15 @@ class CoinsEditor {
           try {
             const parsed = JSON.parse(evt.target?.result as string);
             if (Array.isArray(parsed)) {
-              this.coins = parsed;
+              const deduped = deduplicateCoins(parsed);
+              const removed = parsed.length - deduped.length;
+              this.coins = deduped;
               this.updateUI();
-              this.showToast('Файл успішно імпортовано!');
+              this.showToast(
+                removed > 0
+                  ? `Імпортовано! Видалено дублікатів: ${removed}`
+                  : 'Файл успішно імпортовано!'
+              );
             }
           } catch {
             alert('Помилка під час читання JSON-файлу');
@@ -118,13 +124,14 @@ class CoinsEditor {
       const res = await fetch('/coins.json');
       if (res.ok) {
         const data = await res.json();
-        this.coins = Array.isArray(data) && data.length > 0 ? data : [...DEFAULT_COINS];
+        const raw = Array.isArray(data) && data.length > 0 ? data : [...DEFAULT_COINS];
+        this.coins = deduplicateCoins(raw);
       } else {
-        this.coins = [...DEFAULT_COINS];
+        this.coins = deduplicateCoins([...DEFAULT_COINS]);
       }
     } catch (err) {
       console.warn('Could not fetch /coins.json:', err);
-      this.coins = [...DEFAULT_COINS];
+      this.coins = deduplicateCoins([...DEFAULT_COINS]);
     }
     this.updateUI();
   }
@@ -137,6 +144,15 @@ class CoinsEditor {
 
     if (!student || !task) {
       alert('Будь ласка, заповніть поля "Хто" та "За що"');
+      return;
+    }
+
+    const existingDup = this.coins.find(
+      (c) => c.id !== this.editingId && isDuplicateCoin(c, { student, task })
+    );
+    if (existingDup) {
+      this.showToast(`⚠️ Дублікат! Монета для «${existingDup.student}» вже є (${existingDup.value} б.)`);
+      alert(`Монета для «${existingDup.student}» за це заняття/завдання вже існує (${existingDup.id}).`);
       return;
     }
 

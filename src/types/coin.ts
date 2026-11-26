@@ -7,6 +7,77 @@ export interface CoinData {
   lesson?: string;
 }
 
+const HOMOGLYPH_MAP: Record<string, string> = {
+  a: 'а',
+  c: 'с',
+  e: 'е',
+  i: 'і',
+  k: 'к',
+  m: 'м',
+  o: 'о',
+  p: 'р',
+  t: 'т',
+  x: 'х',
+  y: 'у',
+  ё: 'е',
+};
+
+const TASK_LESSON_PATTERNS = [
+  /(?:заняття|занятие|урок|тема|lesson)\s*#?\s*(\d+)/iu,
+  /^\s*(\d+)\s*[.\s):-]/u,
+];
+
+export function normalizeStudentKey(name: string): string {
+  const lowered = (name || '').trim().toLowerCase();
+  let mapped = '';
+  for (const ch of lowered) {
+    mapped += HOMOGLYPH_MAP[ch] ?? ch;
+  }
+  const cleaned = mapped.replace(/[^\p{L}\p{N}\s]/gu, ' ');
+  const tokens = cleaned.split(/\s+/).filter(Boolean).sort();
+  return tokens.join(' ');
+}
+
+export function extractTaskLessonNum(task: string): number | null {
+  const text = (task || '').trim();
+  if (!text) return null;
+  for (const pat of TASK_LESSON_PATTERNS) {
+    const m = text.match(pat);
+    if (m) {
+      const n = Number(m[1]);
+      if (Number.isFinite(n) && n > 0) return n;
+    }
+  }
+  return null;
+}
+
+export function isDuplicateCoin(
+  a: Pick<CoinData, 'student' | 'task'>,
+  b: Pick<CoinData, 'student' | 'task'>
+): boolean {
+  const keyA = normalizeStudentKey(a.student);
+  const keyB = normalizeStudentKey(b.student);
+  if (!keyA || keyA !== keyB) return false;
+
+  const taskA = (a.task || '').trim().toLowerCase().replace(/\s+/g, ' ');
+  const taskB = (b.task || '').trim().toLowerCase().replace(/\s+/g, ' ');
+  if (taskA && taskA === taskB) return true;
+
+  const lessonA = extractTaskLessonNum(a.task);
+  const lessonB = extractTaskLessonNum(b.task);
+  return lessonA !== null && lessonB !== null && lessonA === lessonB;
+}
+
+export function deduplicateCoins(coins: CoinData[]): CoinData[] {
+  const result: CoinData[] = [];
+  for (const coin of coins) {
+    if (!coin || typeof coin !== 'object') continue;
+    if (result.some((existing) => isDuplicateCoin(existing, coin))) continue;
+    result.push(coin);
+  }
+  return result;
+}
+
 export const DEFAULT_COINS: CoinData[] = [
   {
     id: "coin-1",

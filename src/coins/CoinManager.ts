@@ -1,7 +1,7 @@
 import * as THREE from 'three';
 import RAPIER from '@dimforge/rapier3d-compat';
 import { PhysicsManager, PhysicsSyncItem } from '../physics/PhysicsManager.ts';
-import { CoinData, DEFAULT_COINS } from '../types/coin.ts';
+import { CoinData, DEFAULT_COINS, deduplicateCoins } from '../types/coin.ts';
 
 export interface InteractiveCoinItem {
   id: string;
@@ -182,11 +182,12 @@ export class CoinManager {
       const res = await fetch('/coins.json');
       if (!res.ok) throw new Error('Failed to fetch coins.json');
       const data: CoinData[] = await res.json();
-      this.coinsData = Array.isArray(data) && data.length > 0 ? data : [...DEFAULT_COINS];
+      const raw = Array.isArray(data) && data.length > 0 ? data : [...DEFAULT_COINS];
+      this.coinsData = deduplicateCoins(raw);
       return this.coinsData;
     } catch (err) {
       console.warn('Could not load /coins.json, using fallback data:', err);
-      this.coinsData = [...DEFAULT_COINS];
+      this.coinsData = deduplicateCoins([...DEFAULT_COINS]);
       return this.coinsData;
     }
   }
