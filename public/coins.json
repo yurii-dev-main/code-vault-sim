@@ -96,5 +96,75 @@
     "student": "Cережа Nikipelov",
     "task": "Заняття 6. Obsidian та NotebookLM: власна база знань розробника",
     "date": "2026-10-16"
+  },
+  {
+    "id": "coin-15",
+    "value": 1,
+    "student": "Illia Barinov",
+    "task": "Заняття 12. API на практиці: команди /start, /help, обробники повідомлень",
+    "date": "2026-11-21"
+  },
+  {
+    "id": "coin-16",
+    "value": 1,
+    "student": "Alex Bunke",
+    "task": "Заняття 11. Ідея асистента та розробка з Cursor Chat",
+    "date": "2026-11-21"
+  },
+  {
+    "id": "coin-17",
+    "value": 2,
+    "student": "Mykhailo Yakutovych",
+    "task": "Заняття 11. Ідея асистента та розробка з Cursor Chat",
+    "date": "2026-11-21"
+  },
+  {
+    "id": "coin-18",
+    "value": 2,
+    "student": "Олександр Білозерцев",
+    "task": "Заняття 11. Ідея асистента та розробка з Cursor Chat",
+    "date": "2026-11-20"
+  },
+  {
+    "id": "coin-19",
+    "value": 2,
+    "student": "Cережа Nikipelov",
+    "task": "Заняття 11. Ідея асистента та розробка з Cursor Chat",
+    "date": "2026-11-20"
+  },
+  {
+    "id": "coin-20",
+    "value": 1,
+    "student": "Illia Barinov",
+    "task": "Заняття 11. Ідея асистента та розробка з Cursor Chat",
+    "date": "2026-11-17"
+  },
+  {
+    "id": "coin-21",
+    "value": 2,
+    "student": "Alex Bunke",
+    "task": "Заняття 7. UML та флоучарти: планування проєкту до написання коду",
+    "date": "2026-11-06"
+  },
+  {
+    "id": "coin-22",
+    "value": 2,
+    "student": "Alex Bunke",
+    "task": "Заняття 8. Проєкт «Менеджер задач»: перший робочий код",
+    "date": "2026-11-06"
+  },
+  {
+    "id": "coin-23",
+    "value": 2,
+    "student": "Alex Bunke",
+    "task": "Заняття 9. Проєкт «Менеджер задач»: збереження даних у файл JSON",
+    "date": "2026-11-07"
+  },
+  {
+    "id": "coin-24",
+    "value": 2,
+    "student": "Святослав лозинский",
+    "task": "Заняття 8. Проєкт «Менеджер задач»: перший робочий код",
+    "date": "2026-11-06"
   }
 ]
