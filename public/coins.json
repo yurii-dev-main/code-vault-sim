@@ -236,5 +236,26 @@
     "student": "Cережа Nikipelov",
     "task": "Заняття 14. Підключення екрана до асистента: Telegram.WebApp та кнопка Mini App",
     "date": "2026-12-15"
+  },
+  {
+    "id": "coin-35",
+    "value": 1,
+    "student": "Mykhailo Yakutovych",
+    "task": "Заняття 14. Підключення екрана до асистента: Telegram.WebApp та кнопка Mini App",
+    "date": "2026-12-12"
+  },
+  {
+    "id": "coin-36",
+    "value": 2,
+    "student": "Mykhailo Yakutovych",
+    "task": "Заняття 13. Основи Mini Apps: перший екран асистента",
+    "date": "2026-12-11"
+  },
+  {
+    "id": "coin-37",
+    "value": 1,
+    "student": "Олександр Білозерцев",
+    "task": "Заняття 14. Підключення екрана до асистента: Telegram.WebApp та кнопка Mini App",
+    "date": "2026-12-11"
   }
 ]
